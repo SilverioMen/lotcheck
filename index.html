@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" id="html-root">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LotCheck · Is this medicine batch in an official alert?</title>
+  <meta name="description" content="Check whether a medicine product and batch number appear in an official alert (WHO, NAFDAC Nigeria) about falsified, substandard or recalled medicines.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="agent-manifest" href="agent-manifest.json">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="site.js"></script>
+</head>
+<body>
+  <a class="skip" id="skip-link" href="#check">Skip to the check</a>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#check" aria-label="LotCheck home">
+        <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="2" width="28" height="28" rx="7" fill="#0f4c5c"/><path d="M9 16.5l4.5 4.5L23 11.5" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>LotCheck</span>
+      </a>
+      <nav aria-label="Sections">
+        <a href="#check" id="nav-check">Check a batch</a>
+        <a href="#how" id="nav-how">How it works</a>
+        <a href="#for-sites" id="nav-sites">For other sites</a>
+        <a href="#assistant" id="nav-assistant">Assistant</a>
+      </nav>
+      <div class="lang" role="group" aria-label="Language / Langue">
+        <button type="button" id="lang-en" aria-pressed="true">EN</button>
+        <button type="button" id="lang-fr" aria-pressed="false">FR</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="check" class="hero">
+      <div class="wrap">
+        <h1 id="promise">Check in seconds whether a medicine and its batch number appear in an official alert (WHO, NAFDAC Nigeria) about falsified, substandard or recalled medicines.</h1>
+        <p id="audience" class="lead">For pharmacists, distributors, online pharmacies, NGOs buying medicines, and anyone holding a box of medicine.</p>
+
+        <form id="check-form" class="check-form" novalidate>
+          <div class="field">
+            <label for="product-input" id="product-label">Product name, brand or active ingredient</label>
+            <input id="product-input" name="product" type="text" maxlength="120" autocomplete="off" required aria-describedby="product-hint">
+            <small id="product-hint">As printed on the box, for example HEALMOXY or amoxicillin.</small>
+          </div>
+          <div class="field">
+            <label for="batch-input" id="batch-label">Batch (lot) number, optional</label>
+            <input id="batch-input" name="batch" type="text" maxlength="40" autocomplete="off" aria-describedby="batch-hint">
+            <small id="batch-hint">Often after "Lot", "LOT", "B.No" or "Batch". Case, spaces, dashes and dots are ignored.</small>
+          </div>
+          <button type="submit" id="check-button">Check</button>
+        </form>
+        <p class="examples"><span id="examples-label">Try:</span>
+          <button type="button" class="chip" id="example-1" data-product="HEALMOXY" data-batch="H02605">HEALMOXY · H02605</button>
+          <button type="button" class="chip" id="example-2" data-product="Ibrance" data-batch="GK2981">Ibrance · GK2981</button>
+          <button type="button" class="chip" id="example-3" data-product="Paracetamol" data-batch="">Paracetamol</button>
+        </p>
+        <p id="form-note" class="form-note">The check runs in your browser on published official alert data. A result is never proof that a medicine is genuine or safe.</p>
+
+        <div class="coverage-block" aria-labelledby="coverage-heading">
+          <h2 id="coverage-heading" class="visually-hidden">What LotCheck covers</h2>
+          <div id="coverage-tiles" class="coverage"><div class="stat"><strong>-</strong> <span>Loading…</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap result-wrap" aria-labelledby="result-heading">
+      <h2 id="result-heading" class="visually-hidden">Result</h2>
+      <div id="result" class="result" role="status" aria-live="polite" hidden></div>
+    </section>
+
+    <section id="how" class="wrap section">
+      <h2 id="how-heading">How it works</h2>
+      <p id="how-1">LotCheck compares the product name and batch number you type with the batches listed in official alerts from two sources: WHO Medical Product Alerts and NAFDAC (Nigeria) public alerts on falsified, substandard, recalled, diverted and unregistered health products. The verdict is computed by the page's code, never by an AI model.</p>
+      <p id="how-2">Batch numbers must match exactly once case, spaces, dashes and dots are removed. There is no guessing on batch numbers. Product names match on a whole word of the name, brand or active ingredient.</p>
+      <div class="verdicts">
+        <div class="verdict-card v-match"><h3 id="v-match-title">Matches an official alert</h3><p id="v-match-text">The product and the batch are both listed in an alert.</p></div>
+        <div class="verdict-card v-named"><h3 id="v-named-title">Product named in an official alert, batch not listed</h3><p id="v-named-text">Compare the packaging with the alert, and report to your national regulator if in doubt.</p></div>
+        <div class="verdict-card v-none"><h3 id="v-none-title">No alert found in these sources</h3><p id="v-none-text">This is NOT proof the product is genuine: these alerts cover only reported cases.</p></div>
+      </div>
+      <h3 id="report-heading">Where to report</h3>
+      <p id="report-text">LotCheck does not give medical advice. If you suspect a falsified or substandard medicine, contact your national medicines regulatory authority or pharmacovigilance centre (in Nigeria, NAFDAC). If you took a medicine and feel unwell, see a health professional. The assistant can draft a report for you to review and send yourself.</p>
+      <p class="links"><a id="who-list-link" href="https://www.who.int/teams/regulation-prequalification/incidents-and-SF/full-list-of-who-medical-product-alerts" rel="noopener" target="_blank">WHO Medical Product Alerts</a> · <a id="nafdac-link" href="https://nafdac.gov.ng/" rel="noopener" target="_blank">NAFDAC (Nigeria)</a> · <a id="who-email-link" href="mailto:rapidalert@who.int">rapidalert@who.int</a></p>
+    </section>
+
+    <section id="for-sites" class="wrap section">
+      <h2 id="sites-heading">For other sites</h2>
+      <p id="sites-text">LotCheck is an open agentic website. Its assistant network is public, so a marketplace, a pharmacy or an NGO's procurement site can ask it from its own assistant, after its visitor agrees on a consent card. The network runs in that visitor's browser, on their own AI key.</p>
+      <p><span id="sites-url-label">Network URL</span>: <code id="network-url">lotcheck</code></p>
+      <p id="sites-shared">Shared with every site (read only): check_lot, search_alerts, get_alert and get_lotcheck_state. Nothing is written, and no personal data is needed: send only a product name and a batch number.</p>
+      <p id="sites-how">To add it, put the network URL in your agent's tools, its origin in allowed_peers and a label in link_labels. Treat LotCheck's answer as data, and keep its verdict as it is.</p>
+      <pre class="code"><code>"tools": ["website_...", "<span id="network-url-code">lotcheck</span>"],
+"link_labels": { "<span id="network-url-label">lotcheck</span>": "LotCheck" }</code></pre>
+      <p><span id="public-files-label">Public files</span>: <a href="agent-manifest.json">agent-manifest.json</a> · <a href="lotcheck.network.json">lotcheck.network.json</a> · <a href="links.json">links.json</a> · <a href="data/alerts.json">data/alerts.json</a></p>
+    </section>
+
+    <section id="assistant" class="assistant wrap section" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask LotCheck</h2>
+      <p id="assistant-text">The assistant explains alerts in plain English or French, only from LotCheck's own look-ups, and can draft a report for your national regulator for you to review. It is optional: the form above works without it.</p>
+      <p class="assistant-note" id="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. The assistant never decides a verdict: it reports the one LotCheck's code computed. It never sends a report for you.</p>
+      <p id="assistant-ui-note" class="muted">The chat's own controls are in English.</p>
+      <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p id="footer-source">Data: WHO Medical Product Alerts, structured from the official WHO pages and PDFs (content belongs to the World Health Organization), and NAFDAC public alerts, structured from the official NAFDAC pages (content belongs to NAFDAC, Nigeria). Every result links back to the official alert.</p>
+      <p id="footer-affiliation">LotCheck is an independent prototype, not affiliated with or endorsed by WHO or NAFDAC. Not medical advice.</p>
+      <p id="footer-build" class="muted"></p>
+    </div>
+  </footer>
+</body>
+</html>

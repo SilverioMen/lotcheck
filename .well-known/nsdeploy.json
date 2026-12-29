@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "lotcheck",
+      "front_man": "lotcheck_assistant",
+      "aliases": [
+        "lotcheck",
+        "lotcheck_assistant"
+      ],
+      "url": "lotcheck"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

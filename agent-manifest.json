@@ -1,0 +1,84 @@
+{
+  "brand": "LotCheck Assistant",
+  "networks": [
+    {
+      "name": "lotcheck",
+      "front_man": "lotcheck_assistant",
+      "hocon": "./lotcheck.network.json",
+      "description": "Ask whether a medicine and batch number appear in an official alert (WHO, NAFDAC Nigeria) about falsified, substandard or recalled medicines, in English or French, and get a draft report to review.",
+      "tags": [
+        "agentified-website",
+        "medicines",
+        "who-medical-product-alerts",
+        "nafdac-public-alerts"
+      ],
+      "sample_queries": [
+        "Is HEALMOXY batch H02605 in an official alert?",
+        "Le lot GK2981 d'Ibrance fait-il l'objet d'une alerte officielle ?",
+        "Which alerts concern medicines found in Nigeria?",
+        "I bought Doxycycline 100 mg tablets batch 114455 at a market stall in Kano. Can you draft a report for NAFDAC?",
+        "Show the check for Coldrif batch SR-13 on the page.",
+        "Is my Panadol genuine, and can I take two tablets?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only. LotCheck calls no other site; other sites may call it and get its shared reads."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "lotcheck",
+    "front_man": "lotcheck_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f4c5c"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "lotcheck",
+        "front_man": "lotcheck_assistant",
+        "aliases": [
+          "lotcheck",
+          "lotcheck_assistant"
+        ],
+        "url": "lotcheck"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_lotcheck_state",
+      "check_lot",
+      "search_alerts",
+      "get_alert",
+      "show_check_on_page"
+    ]
+  }
+}
